@@ -18,8 +18,7 @@ Nombre 5	12                          $2              $24
 public class Ejercicio04_NominaEmpresa {
     public static void main(String[] args) {
         Scanner tcl = new Scanner(System.in);
-        int ;
-        String tabla;
+        String tabla = "";
         
         System.out.println("------------- Nomina de la empresa -------------\nIngresar los siguientes datos: ");
         //System.out.println("Cant. de empleados: ");
@@ -31,14 +30,43 @@ public class Ejercicio04_NominaEmpresa {
             int numDias = tcl.nextInt();
             System.out.print("Costo del dia: ");
             double costDia = tcl.nextDouble();
-            double cantCancelar = 
+            double cantCancelar = costDia * numDias;
+            tabla += nombre + "\t\t" + numDias + "\t\t\t\t$" + costDia + "\t\t\t$" + cantCancelar + "\n"; 
+            
+            tcl.nextLine();
         }
         
-        System.out.printf("NOMBRE \tNUMERO DE DIAS TRABAJADOS \tCOSTO DEL DIA \tCANTIDAD A CANCELAR");
+        System.out.printf("NOMBRE \t\tNUMERO DE DIAS TRABAJADOS \tCOSTO DEL DIA \tCANTIDAD A CANCELAR \n");
+        System.out.println(tabla);
     }
 }
 
 /***
  * EVIDENCIA DEL RUN:
- * Pegue aquí la evidencia de la ejecución del .java
+ * run:
+------------- Nomina de la empresa -------------
+Ingresar los siguientes datos: 
+Nombre del empleado 1: Nombre 1
+Numero de dias trabajados: 10
+Costo del dia: 2,5
+Nombre del empleado 2: Nombre 2
+Numero de dias trabajados: 11
+Costo del dia: 2
+Nombre del empleado 3: Nombre 3
+Numero de dias trabajados: 9
+Costo del dia: 3
+Nombre del empleado 4: Nombre 4
+Numero de dias trabajados: 5
+Costo del dia: 4
+Nombre del empleado 5: Nombre 5
+Numero de dias trabajados: 12
+Costo del dia: 2
+NOMBRE 		NUMERO DE DIAS TRABAJADOS 	COSTO DEL DIA 	CANTIDAD A CANCELAR 
+Nombre 1		10				$2.5			$25.0
+Nombre 2		11				$2.0			$22.0
+Nombre 3		9				$3.0			$27.0
+Nombre 4		5				$4.0			$20.0
+Nombre 5		12				$2.0			$24.0
+
+BUILD SUCCESSFUL (total time: 32 seconds)
  */

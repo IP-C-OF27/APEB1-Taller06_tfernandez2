@@ -6,7 +6,7 @@ import java.util.Scanner;
  * @version 1.0
  */
 
-public class Ejercicio0X_NomEjercicio {
+public class Ejercicio05_EquipoFutbol {
     public static void main(String[] args) {
         Scanner tcl = new Scanner(System.in);
         
