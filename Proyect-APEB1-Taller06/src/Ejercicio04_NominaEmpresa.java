@@ -21,23 +21,27 @@ public class Ejercicio04_NominaEmpresa {
         String tabla = "";
         
         System.out.println("------------- Nomina de la empresa -------------\nIngresar los siguientes datos: ");
-        //System.out.println("Cant. de empleados: ");
         
         for (int contCiclo = 1; contCiclo <= 5; contCiclo++) {
             System.out.print("Nombre del empleado " + contCiclo + ": ");
-            String nombre = tcl.nextLine();
+            String nombreEmpl = tcl.nextLine();
             System.out.print("Numero de dias trabajados: ");
             int numDias = tcl.nextInt();
-            System.out.print("Costo del dia: ");
+            System.out.print("Costo del dia: $");
             double costDia = tcl.nextDouble();
             double cantCancelar = costDia * numDias;
-            tabla += nombre + "\t\t" + numDias + "\t\t\t\t$" + costDia + "\t\t\t$" + cantCancelar + "\n"; 
+            
+            //Una manera de utilizar variables String como si fueran printf (format a String) es utilizando String.format(), como se ve a continuación.
+            tabla += String.format("%-20s %-30d $%-15.2f %-20.2f\n", nombreEmpl, numDias, costDia, cantCancelar); 
+            //Los numeros indican el 'ancho de columna'.
             
             tcl.nextLine();
+            System.out.print("\n");
         }
         
-        System.out.printf("NOMBRE \t\tNUMERO DE DIAS TRABAJADOS \tCOSTO DEL DIA \tCANTIDAD A CANCELAR \n");
-        System.out.println(tabla);
+        System.out.println("---------------------------------------------------------------------------------------------");
+        System.out.printf("%-20s %-30s %-15s %-20s\n", "NOMBRE", "NUMERO DE DIAS TRABAJADOS", "COSTO DEL DIA", "CANTIDAD A CANCELAR");
+        System.out.printf("---------------------------------------------------------------------------------------------\n%s", tabla);
     }
 }
 
@@ -46,27 +50,33 @@ public class Ejercicio04_NominaEmpresa {
  * run:
 ------------- Nomina de la empresa -------------
 Ingresar los siguientes datos: 
-Nombre del empleado 1: Nombre 1
+Nombre del empleado 1: Ricardo Gonzales
 Numero de dias trabajados: 10
-Costo del dia: 2,5
-Nombre del empleado 2: Nombre 2
-Numero de dias trabajados: 11
-Costo del dia: 2
-Nombre del empleado 3: Nombre 3
-Numero de dias trabajados: 9
-Costo del dia: 3
-Nombre del empleado 4: Nombre 4
-Numero de dias trabajados: 5
-Costo del dia: 4
-Nombre del empleado 5: Nombre 5
-Numero de dias trabajados: 12
-Costo del dia: 2
-NOMBRE 		NUMERO DE DIAS TRABAJADOS 	COSTO DEL DIA 	CANTIDAD A CANCELAR 
-Nombre 1		10				$2.5			$25.0
-Nombre 2		11				$2.0			$22.0
-Nombre 3		9				$3.0			$27.0
-Nombre 4		5				$4.0			$20.0
-Nombre 5		12				$2.0			$24.0
+Costo del dia: $2,5
 
-BUILD SUCCESSFUL (total time: 32 seconds)
+Nombre del empleado 2: Jose Tapia
+Numero de dias trabajados: 11
+Costo del dia: $2
+
+Nombre del empleado 3: Estefania Bravo
+Numero de dias trabajados: 9
+Costo del dia: $3
+
+Nombre del empleado 4: Timoteo Duque
+Numero de dias trabajados: 5
+Costo del dia: $4
+
+Nombre del empleado 5: Damian Diaz
+Numero de dias trabajados: 12
+Costo del dia: $2
+
+---------------------------------------------------------------------------------------------
+NOMBRE               NUMERO DE DIAS TRABAJADOS      COSTO DEL DIA   CANTIDAD A CANCELAR 
+---------------------------------------------------------------------------------------------
+Ricardo Gonzales     10                             $2,50            25,00               
+Jose Tapia           11                             $2,00            22,00               
+Estefania Bravo      9                              $3,00            27,00               
+Timoteo Duque        5                              $4,00            20,00               
+Damian Diaz          12                             $2,00            24,00               
+BUILD SUCCESSFUL (total time: 46 seconds)
  */

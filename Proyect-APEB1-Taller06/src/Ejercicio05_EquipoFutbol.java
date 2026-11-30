@@ -24,9 +24,9 @@ Promedio de estaturas: 1.87
 public class Ejercicio05_EquipoFutbol {
     public static void main(String[] args) {
         Scanner tcl = new Scanner(System.in);
-        int numJugador = 0, edad;
-        double estatura, promEdad = 0, promEstatura = 0;
-        String nombreJug, posicion, reporte = "", validContinuar;
+        int numJugador = 0;
+        double promEdad = 0, promEstatura = 0;
+        String reporte = "", validContinuar;
         boolean continuar = true;
         
         System.out.println("Ingrese los datos requeridos.");
@@ -35,13 +35,13 @@ public class Ejercicio05_EquipoFutbol {
             numJugador++;
             System.out.println("Jugador " + numJugador);
             System.out.print("Nombre: ");
-            nombreJug = tcl.nextLine();
+            String nombreJug = tcl.nextLine();
             System.out.print("Posicion en el campo de juego: ");
-            posicion = tcl.nextLine();
+            String posicion = tcl.nextLine();
             System.out.print("Edad: ");
-            edad = tcl.nextInt();
+            int edad = tcl.nextInt();
             System.out.print("Estatura (m): ");
-            estatura = tcl.nextDouble();
+            double estatura = tcl.nextDouble();
             
             promEdad += edad;
             promEstatura += estatura;
