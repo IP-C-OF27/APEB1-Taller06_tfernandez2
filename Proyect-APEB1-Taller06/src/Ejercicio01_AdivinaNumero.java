@@ -17,31 +17,43 @@ public class Ejercicio01_AdivinaNumero {
         int numAle = rand.nextInt(21); //genera hasta 20 (n-1)
         int numAdiv = 0, intento = 1, limIntentos, intRestantes;
         
-        System.out.print("Pienso en un numero del 0 al 20. Adivinalo. "
+        System.out.print("------------ Pienso en un numero del 0 al 20. Adivinalo ------------"
                 + "\nPrimero ingresa cuantos intentos quieres tener: ");
         limIntentos = tcl.nextInt();
-        System.out.print("Ahora adivina un numero: ");
         
         while (intento <= limIntentos){ 
             intRestantes = limIntentos - intento;
+            System.out.print("Ahora ingresa un numero: ");
             numAdiv = tcl.nextInt();
             if (numAdiv == numAle){
-                System.out.println("Adivinaste!"); //"adivinaste en x intentos, eres increible/lo hiciste bien/muy bien"
-                break; //primerito este para que rompa
+                System.out.println("Adivinaste!"); 
+                if (intento <= 3)
+                    System.out.println("Y lo hiciste en muy pocos intentos!");
+                break; 
             }
             else
                 if (numAle > numAdiv)
                     System.out.println("No! Es mayor, vuelve a intentarlo. Intentos restantes: " + intRestantes);
                 else
-                    System.out.println("No! Es menor, vuelve a intentarlo. Intentos restantes: " + intRestantes); //
+                    System.out.println("No! Es menor, vuelve a intentarlo. Intentos restantes: " + intRestantes); 
             intento++;
         }
-        if (numAdiv != numAle) //O si intento == 4 
+        if (numAdiv != numAle)  
             System.out.println("GAME OVER!");
     }
 }
 
 /***
  * EVIDENCIA DEL RUN:
- * Pegue aquí la evidencia de la ejecución del .java
+ * run:
+------------ Pienso en un numero del 0 al 20. Adivinalo ------------
+Primero ingresa cuantos intentos quieres tener: 5
+Ahora ingresa un numero: 10
+No! Es menor, vuelve a intentarlo. Intentos restantes: 4
+Ahora ingresa un numero: 5
+No! Es mayor, vuelve a intentarlo. Intentos restantes: 3
+Ahora ingresa un numero: 7
+Adivinaste!
+Y lo hiciste en muy pocos intentos!
+BUILD SUCCESSFUL (total time: 16 seconds)
  */
